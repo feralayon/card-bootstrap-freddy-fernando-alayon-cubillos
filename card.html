@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de Presentación Personal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+            
+        
+        
+        body {
+            background: linear-gradient(135deg, #f2f4f7, #e9edf2); /*degradado suave para que el fondo se vea elegante.*/
+            min-height: 100vh; /*Flexbox para centrar la tarjeta horizontal y verticalmente.*/
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;  /*espacio interno para que en pantallas pequeñas no quede pegado al borde.*/
+        }
+
+        /* =========================================================
+           CONTENEDOR PRINCIPAL DE LA TARJETA
+           ========================================================= */
+
+        /*
+            .tarjeta_presentacion_personal:
+            - Es la clase principal de la card.
+            - Limita el ancho máximo para que la tarjeta no se vea exageradamente grande.
+            - Fondo blanco para lograr el estilo limpio de las referencias.
+            - Bordes redondeados y sombra para dar sensación de profundidad.
+            - overflow: hidden evita que elementos internos se salgan de las esquinas redondeadas.
+            - transition permite que el hover sea suave.
+        */
+        .tarjeta_presentacion_personal {
+            width: 100%;
+            max-width: 360px;
+            background: #ffffff;
+            border: none;
+            border-radius: 28px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.10);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /*
+            Efecto al pasar el mouse sobre la tarjeta.
+            - translateY mueve la card ligeramente hacia arriba.
+            - La sombra aumenta para resaltar la interacción visual.
+        */
+        .tarjeta_presentacion_personal:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.14);
+        }
+
+        /*  .contenedor_imagen_perfil:
+            - Agrega espacio alrededor de la foto.
+            - Separa la imagen de los bordes de la tarjeta.
+        */
+        .contenedor_imagen_perfil {
+            padding: 22px 22px 10px;
+        }
+
+        /*
+            .imagen_perfil_principal:
+            - Hace que la imagen ocupe todo el ancho disponible del contenedor.
+            - height fija una altura uniforme.
+            - object-fit: cover evita deformaciones y recorta la imagen de forma estética.
+            - border-radius redondea la foto para imitar el estilo moderno de referencia.
+            - background-color actúa como respaldo visual si la imagen tarda en cargar.
+        */
+        .imagen_perfil_principal {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 26px;
+            background-color: #eef1f5;
+        }
+
+        /* 
+        /*
+            .cuerpo_tarjeta_personalizado:
+            - Añade espaciado interno al bloque de texto y botones.
+            - Sobrescribe visualmente el área del body de la card.
+        */
+        .cuerpo_tarjeta_personalizado {
+            padding: 10px 24px 24px;
+        }
+
+        /* 
+        /*
+            .fila_nombre_y_estado:
+            - Coloca el nombre y el ícono de verificación uno al lado del otro.
+            - align-items centra verticalmente ambos elementos.
+            - gap deja un espacio entre el nombre y el ícono.
+        */
+        .fila_nombre_y_estado {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        /*
+            Estilo específico del título dentro del bloque de nombre.
+            - Tamaño grande para resaltar el nombre completo.
+            - Negrita fuerte para jerarquía visual.
+            - margin: 0 elimina espacios automáticos del navegador.
+        */
+        .fila_nombre_y_estado h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 0;
+            color: #111827;
+        }
+
+        /*
+            .icono_verificacion_perfil:
+            - Color verde para simular validación visual.
+            - Tamaño moderado para acompañar el nombre sin robar protagonismo.
+        */
+        .icono_verificacion_perfil {
+            color: #22c55e;
+            font-size: 1.1rem;
+        }
+
+        /* =========================================================
+           TEXTO DEL ROL PROFESIONAL
+           ========================================================= */
+
+        /*
+            .texto_rol_profesional:
+            - Muestra el rol o perfil profesional del estudiante.
+            - Usa un color gris elegante para diferenciarlo del nombre.
+            - Peso semibold para que se vea importante pero secundario.
+        */
+        .texto_rol_profesional {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #6b7280;
+            margin-bottom: 10px;
+        }
+
+        /* =========================================================
+           DESCRIPCIÓN PERSONAL
+           ========================================================= */
+
+        /*
+            .texto_descripcion_personal:
+            - Define el estilo del párrafo que describe al perfil.
+            - line-height mejora la lectura.
+            - color más suave para mantener estética moderna.
+            - margin-bottom separa visualmente la descripción de los botones.
+        */
+        .texto_descripcion_personal {
+            font-size: 0.96rem;
+            line-height: 1.6;
+            color: #4b5563;
+            margin-bottom: 22px;
+        }
+
+        /* =========================================================
+           BOTONES DE CONTACTO Y REDES
+           ========================================================= */
+
+        /*
+            .grupo_botones_contacto .btn:
+            - Aplica estilo a todos los botones dentro del grupo.
+            - border-radius grande para diseño redondeado moderno.
+            - padding mejora el área clickeable.
+            - border define borde gris claro.
+            - background blanco mantiene la limpieza visual.
+        */
+        .grupo_botones_contacto .btn {
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-weight: 500;
+            border: 1px solid #e5e7eb;
+            color: #374151;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+
+        /*
+            Estado hover para los botones.
+            - Cambia el fondo a oscuro.
+            - Cambia el texto a blanco.
+            - Hace que el botón resalte al pasar el cursor.
+        */
+        .grupo_botones_contacto .btn:hover {
+            background: #111827;
+            color: #fff;
+            border-color: #111827;
+        }
+
+        /*
+            Agrega una pequeña separación entre el ícono y el texto del botón.
+        */
+        .grupo_botones_contacto .btn i {
+            margin-right: 6px;
+        }
+
+        /* =========================================================
+           PIE DE LA TARJETA
+           ========================================================= */
+
+        /*
+            .seccion_inferior_tarjeta:
+            - Organiza la parte inferior con datos extra y un botón final.
+            - justify-content: space-between separa ambos extremos.
+            - border-top agrega una línea divisoria suave.
+        */
+        .seccion_inferior_tarjeta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        /*
+            .grupo_datos_resumidos:
+            - Alinea horizontalmente pequeños datos como ciudad y tecnología.
+            - gap separa cada dato.
+        */
+        .grupo_datos_resumidos {
+            display: flex;
+            gap: 18px;
+            color: #6b7280;
+            font-size: 0.92rem;
+        }
+
+        /*
+            Agrega espacio entre cada ícono pequeño y su texto.
+        */
+        .grupo_datos_resumidos span i {
+            margin-right: 5px;
+        }
+
+        /*
+            .boton_seguir_perfil:
+            - Botón final con forma de píldora.
+            - Diseño minimalista con fondo gris muy claro.
+            - Transición suave para mejorar experiencia de usuario.
+        */
+        .boton_seguir_perfil {
+            background: #f3f4f6;
+            border: none;
+            border-radius: 999px;
+            padding: 10px 18px;
+            font-weight: 600;
+            color: #111827;
+            transition: 0.3s ease;
+        }
+
+        /*
+            Hover del botón seguir.
+            - Se invierten los colores para hacerlo más llamativo.
+        */
+        .boton_seguir_perfil:hover {
+            background: #111827;
+            color: #fff;
+        }
+
+        /* =========================================================
+           AJUSTES RESPONSIVE PARA CELULARES
+           ========================================================= */
+
+        /*
+            Cuando la pantalla es pequeña:
+            - Reduce un poco la altura de la imagen.
+            - Reduce el tamaño del nombre para que todo encaje mejor.
+        */
+        @media (max-width: 576px) {
+            .imagen_perfil_principal {
+                height: 240px;
+            }
+
+            .fila_nombre_y_estado h2 {
+                font-size: 1.35rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!--
+        Contenedor principal de la card.
+        Se usa la clase card de Bootstrap como base
+        y además la clase personalizada para modificar su apariencia.
+    -->
+    <div class="card tarjeta_presentacion_personal">
+
+        <!--
+            Sección que contiene la imagen principal del perfil.
+        -->
+        <div class="contenedor_imagen_perfil">
+         
+            <img
+                src="https://i.ibb.co/wrjnbk1K/FERNANDO-ALAYON-FOTOGRAFIA-2026-1-400x400.png" 
+                alt="Foto de perfil de Fernando Alayon"
+                class="imagen_perfil_principal"
+            >
+        </div>
+
+                <div class="card-body cuerpo_tarjeta_personalizado">
+
+            
+            <div class="fila_nombre_y_estado">
+
+                
+                <h2>Freddy Fernando Alayon Cubillos</h2>
+
+                <!--
+                    Ícono decorativo de verificación.
+                    bi-patch-check-fill de Bootstrap Icons.
+                -->
+                <i class="bi bi-patch-check-fill icono_verificacion_perfil"></i>
+            </div>
+            
+            <p class="texto_rol_profesional">
+                Desarrollador Full Stack Java Junior en formación
+            </p>
+
+            <p class="texto_descripcion_personal">
+                Soy estudiante de desarrollo de software y me apasiona crear interfaces web
+                limpias, modernas y funcionales. Actualmente me estoy formando en HTML, CSS,
+                Bootstrap, Java, bases de datos SQL y desarrollo de aplicaciones web.
+            </p>
+
+            <div class="row g-2 grupo_botones_contacto">
+
+                <!--
+                    Primera columna: botón de correo electrónico.
+                -->
+                <div class="col-6">
+                    <a href="mailto:fernando@email.com" class="btn w-100">
+                        <i class="bi bi-envelope"></i>Correo
+                    </a>
+                </div>
+
+                <!--
+                    Segunda columna: botón de GitHub.
+                -->
+                <div class="col-6">
+                    <a href="https://github.com/" target="_blank" class="btn w-100">
+                        <i class="bi bi-github"></i>GitHub
+                    </a>
+                </div>
+
+                <!--
+                    Tercera columna: botón de LinkedIn.
+                -->
+                <div class="col-6">
+                    <a href="https://linkedin.com/" target="_blank" class="btn w-100">
+                        <i class="bi bi-linkedin"></i>LinkedIn
+                    </a>
+                </div>
+
+                <!--
+                    Cuarta columna: botón de portafolio o red adicional.
+                -->
+                <div class="col-6">
+                    <a href="#" class="btn w-100">
+                        <i class="bi bi-globe2"></i>Portafolio
+                    </a>
+                </div>
+            </div>
+
+            
+            <div class="seccion_inferior_tarjeta">
+
+               
+                <div class="grupo_datos_resumidos">
+                    <span><i class="bi bi-geo-alt"></i>Bogotá - COL</span>
+                    <span><i class="bi bi-code-slash"></i>JS LOVER</span>
+                </div>
+
+                <button class="boton_seguir_perfil">Ver perfil +</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /*
+            =========================================================
+            JAVASCRIPT OPCIONAL DE APOYO
+            =========================================================
+            Este bloque no es obligatorio para que la tarjeta funcione,
+            pero sirve como ejemplo de cómo usar nombres de variables y
+            funciones en español de forma clara y descriptiva.
+        */
+
+        /*
+            Selecciona el botón de acción final de la tarjeta.
+            querySelector busca el primer elemento que tenga esa clase.
+        */
+        const botonVerPerfilTarjeta = document.querySelector('.boton_seguir_perfil');
+
+        /*
+            Verifica si el botón existe antes de trabajar con él.
+            Esto evita errores si en algún momento el HTML cambia.
+        */
+        if (botonVerPerfilTarjeta) {
+
+            /*
+                Agrega un evento de clic al botón de ver perfil.
+            */
+            botonVerPerfilTarjeta.addEventListener('click', function () {
+
+            });
+        }
+    </script>
+</body>
+</html>
